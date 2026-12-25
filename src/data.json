@@ -1,0 +1,86 @@
+{
+  "destinations": [
+    {
+      "name": "Moon",
+      "description": "The Moon is Earth’s only natural satellite. It is cold, airless, and covered with dusty regolith, and it’s the closest destination for space travel.",
+      "distance": "384,400 km",
+      "travel": "3 days",
+      "image": "/assets/destination/image-moon.webp"
+    },
+    {
+      "name": "Mars",
+      "description": "Mars is a dusty, cold, desert world with a very thin atmosphere. It is home to Olympus Mons, the largest volcano in the solar system.",
+      "distance": "225 million km",
+      "travel": "9 months",
+      "image": "/assets/destination/image-mars.webp"
+    },
+    {
+      "name": "Europa",
+      "description": "Europa is one of Jupiter’s moons. Its icy surface hides a global ocean, making it one of the most exciting places for future exploration.",
+      "distance": "628.3 million km",
+      "travel": "6 years",
+      "image": "/assets/destination/image-europa.webp"
+    },
+    {
+      "name": "Titan",
+      "description": "Titan is Saturn’s largest moon. It has a dense atmosphere and hydrocarbon lakes, giving it a mysterious orange glow.",
+      "distance": "1.4 billion km",
+      "travel": "7 years",
+      "image": "/assets/destination/image-titan.webp"
+    }
+  ],
+  "crew": [
+    {
+      "role": "Commander",
+      "name": "Douglas Hurley",
+      "description": "Douglas Gerald Hurley is an American engineer, former Marine Corps pilot, and NASA astronaut. He commanded the first crewed flight of the SpaceX Crew Dragon to the International Space Station.",
+      "image": "/assets/crew/image-douglas-hurley.webp",
+      "alt": "Douglas Hurley"
+    },
+    {
+      "role": "Mission Specialist",
+      "name": "Mark Shuttleworth",
+      "description": "Mark Shuttleworth is the founder of Canonical and the second self-funded space tourist. He became the first South African to travel to space.",
+      "image": "/assets/crew/image-mark-shuttleworth.webp",
+      "alt": "Mark Shuttleworth"
+    },
+    {
+      "role": "Pilot",
+      "name": "Victor Glover",
+      "description": "Pilot on the first operational flight of the SpaceX Crew Dragon to the ISS. Victor Glover is a NASA astronaut and U.S. Navy pilot with extensive spaceflight experience.",
+      "image": "/assets/crew/image-victor-glover.webp",
+      "alt": "Victor Glover"
+    },
+    {
+      "role": "Flight Engineer",
+      "name": "Anousheh Ansari",
+      "description": "Anousheh Ansari is an Iranian American engineer and co-founder of Prodea Systems. She was the fourth self-funded space tourist and the first self-funded woman to fly to the ISS.",
+      "image": "/assets/crew/image-anousheh-ansari.webp",
+      "alt": "Anousheh Ansari"
+    }
+  ],
+  "technology": [
+    {
+      "title": "Launch vehicle",
+      "description": "A launch vehicle or carrier rocket is a rocket-propelled vehicle used to carry a payload from Earth’s surface into space. The vehicle is often the most expensive part of a launch system and must withstand extreme forces during liftoff.",
+      "image": "/assets/technology/image-launch-vehicle-portrait.jpg",
+      "mobileImage": "/assets/technology/image-launch-vehicle-landscape.jpg",
+      "alt": "Launch vehicle"
+    },
+    {
+      "title": "Spaceport",
+      "description": "A spaceport is a site for launching space vehicles. Modern spaceports support the infrastructure for launch operations, spacecraft preparation, and mission control needed for crewed and uncrewed missions.",
+      "image": "/assets/technology/image-spaceport-portrait.jpg",
+      "mobileImage": "/assets/technology/image-spaceport-landscape.jpg",
+      "alt": "Spaceport"
+    },
+    {
+      "title": "Space capsule",
+      "description": "A space capsule is a crewed spacecraft that carries astronauts from Earth to orbit and back again. It is designed to survive atmospheric reentry and protect its passengers during descent.",
+      "image": "/assets/technology/image-space-capsule-portrait.jpg",
+      "mobileImage": "/assets/technology/image-space-capsule-landscape.jpg",
+      "alt": "Space capsule"
+    }
+  ]
+}
+

@@ -1,0 +1,996 @@
+@import "tailwindcss";
+
+@theme {
+  --font-bellefair: "Bellefair", serif;
+  --font-inconsolata: "Inconsolata", monospace;
+  --font-red-hat: "Red Hat Text", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: "Red Hat Text", sans-serif;
+  color: #fff;
+  background: #0b0d17;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  --pale-blue: #d0d6f9;
+  --muted-blue: #aeb5d4;
+  --serif: "Bellefair", Georgia, serif;
+  --sans: "Red Hat Text", sans-serif;
+  --mono: "Inconsolata", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background-color: #0b0d17;
+  background-image: url("/assets/home/background-home-mobile.jpg");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+body[data-page="destination"] {
+  background-image: url("/assets/destination/background-destination-mobile.jpg");
+}
+
+body[data-page="crew"] {
+  background-image: url("/assets/crew/background-crew-mobile.jpg");
+}
+
+body[data-page="technology"] {
+  background-image: url("/assets/technology/background-technology-mobile.jpg");
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+
+.site-header {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  height: 5.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 1.5rem;
+}
+
+.brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.header-rule {
+  display: none;
+}
+
+.nav-toggle {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.nav-toggle img {
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.primary-nav {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  width: min(17rem, calc(100vw - 4.5rem));
+  height: 100vh;
+  height: 100svh;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 6rem 1.75rem 2rem;
+  border-left: 1px solid rgb(255 255 255 / 12%);
+  background: rgb(255 255 255 / 7%);
+  backdrop-filter: blur(28px);
+  transform: translateX(105%);
+  transition: transform 260ms ease-out;
+  visibility: hidden;
+}
+
+.primary-nav.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.primary-nav a {
+  position: relative;
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.7rem;
+  border-right: 3px solid transparent;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.primary-nav a span {
+  font-weight: 700;
+}
+
+.primary-nav a[aria-current="page"] {
+  border-right-color: #fff;
+}
+
+.home-main,
+.content-main {
+  width: min(100% - 3rem, 69.5rem);
+  margin-inline: auto;
+}
+
+.home-main {
+  display: flex;
+  min-height: calc(100svh - 5.5rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4.5rem;
+  padding-block: 3.25rem 3rem;
+  text-align: center;
+}
+
+.home-copy {
+  max-width: 28rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--pale-blue);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.17em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.home-copy h1 {
+  margin: 1rem 0 0.75rem;
+  font-family: var(--serif);
+  font-size: clamp(5rem, 21vw, 8rem);
+  font-weight: 400;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.body-copy {
+  margin: 0;
+  color: var(--pale-blue);
+  font-size: 0.9375rem;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.explore-link {
+  position: relative;
+  display: grid;
+  width: 9.5rem;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #0b0d17;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: box-shadow 220ms ease-out;
+}
+
+.explore-link span {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  letter-spacing: 0.06em;
+}
+
+.explore-link:hover {
+  box-shadow: 0 0 0 1.5rem rgb(255 255 255 / 14%);
+}
+
+.content-main {
+  padding-block: 2rem 3.5rem;
+}
+
+.page-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 1.1rem;
+  margin: 0 0 2rem;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.page-heading span {
+  color: rgb(255 255 255 / 48%);
+  font-family: var(--mono);
+  font-weight: 700;
+}
+
+.destination-layout {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+}
+
+.destination-visual {
+  display: grid;
+  width: min(65vw, 19rem);
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.destination-visual img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.destination-information {
+  width: min(100%, 28rem);
+  text-align: center;
+}
+
+.tab-list {
+  display: flex;
+  align-items: center;
+}
+
+.destination-tabs {
+  justify-content: center;
+  gap: clamp(1.1rem, 5vw, 2rem);
+}
+
+.destination-tab {
+  min-height: 2.75rem;
+  padding: 0.4rem 0 0.65rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--pale-blue);
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: border-color 180ms ease-out, color 180ms ease-out;
+}
+
+.destination-tab:hover {
+  border-bottom-color: rgb(255 255 255 / 50%);
+}
+
+.destination-tab[aria-selected="true"] {
+  border-bottom-color: #fff;
+  color: #fff;
+}
+
+.display-title {
+  margin: 1.4rem 0 0.65rem;
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 13vw, 5rem);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.destination-description {
+  min-height: 8.3rem;
+}
+
+.destination-facts {
+  display: grid;
+  gap: 1.65rem;
+  margin-top: 2rem;
+  padding-top: 1.65rem;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+.destination-facts h3 {
+  margin: 0 0 0.55rem;
+  color: var(--pale-blue);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.destination-facts p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  text-transform: uppercase;
+}
+
+.crew-main {
+  padding-bottom: 0;
+}
+
+.crew-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.crew-information {
+  display: flex;
+  width: min(100%, 35rem);
+  flex-direction: column;
+}
+
+.crew-copy {
+  order: 2;
+}
+
+.crew-role {
+  margin: 0;
+  color: rgb(255 255 255 / 52%);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  text-transform: uppercase;
+}
+
+.crew-name {
+  margin-top: 0.6rem;
+  font-size: clamp(1.7rem, 7vw, 2.5rem);
+}
+
+.crew-description {
+  min-height: 8.5rem;
+  margin-top: 1rem;
+}
+
+.crew-tabs {
+  order: 1;
+  justify-content: center;
+  gap: 1rem;
+  padding-block: 1rem 2rem;
+}
+
+.crew-tab {
+  width: 0.65rem;
+  height: 0.65rem;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 25%);
+  cursor: pointer;
+  transition: background-color 180ms ease-out, transform 180ms ease-out;
+}
+
+.crew-tab:hover {
+  background: rgb(255 255 255 / 55%);
+}
+
+.crew-tab[aria-selected="true"] {
+  background: #fff;
+}
+
+.crew-portrait {
+  display: grid;
+  width: min(100%, 22rem);
+  height: 17rem;
+  order: 0;
+  place-items: end center;
+  overflow: hidden;
+  border-bottom: 1px solid rgb(255 255 255 / 20%);
+}
+
+.crew-portrait img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+}
+
+.technology-main {
+  width: 100%;
+  padding-top: 2rem;
+}
+
+.technology-main .page-heading {
+  width: min(100% - 3rem, 69.5rem);
+  margin-inline: auto;
+}
+
+.technology-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 2rem;
+}
+
+.technology-visual {
+  width: 100%;
+  grid-row: 1;
+}
+
+.technology-visual img {
+  display: block;
+  width: 100%;
+  max-height: 17rem;
+  object-fit: cover;
+}
+
+.technology-tabs {
+  grid-row: 2;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.technology-tab {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  transition: background-color 180ms ease-out, color 180ms ease-out;
+}
+
+.technology-tab:hover {
+  border-color: #fff;
+}
+
+.technology-tab[aria-selected="true"] {
+  border-color: #fff;
+  background: #fff;
+  color: #0b0d17;
+}
+
+.technology-information {
+  width: min(100% - 3rem, 36rem);
+  grid-row: 3;
+  text-align: center;
+}
+
+.technology-kicker {
+  margin: 0;
+  color: var(--pale-blue);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.technology-title {
+  margin-top: 0.8rem;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  overflow-wrap: anywhere;
+}
+
+.technology-description {
+  margin-top: 0.9rem;
+}
+
+@media (min-width: 600px) {
+  body {
+    background-image: url("/assets/home/background-home-tablet.jpg");
+    background-position: center center;
+  }
+
+  body[data-page="destination"] {
+    background-image: url("/assets/destination/background-destination-tablet.jpg");
+  }
+
+  body[data-page="crew"] {
+    background-image: url("/assets/crew/background-crew-tablet.jpg");
+  }
+
+  body[data-page="technology"] {
+    background-image: url("/assets/technology/background-technology-tablet.jpg");
+  }
+
+  .site-header {
+    height: 6rem;
+    padding-left: 2.5rem;
+  }
+
+  .primary-nav {
+    position: static;
+    width: auto;
+    height: 100%;
+    flex-direction: row;
+    gap: clamp(1.4rem, 3vw, 2.7rem);
+    padding: 0 2.5rem;
+    border: 0;
+    transform: none;
+    visibility: visible;
+  }
+
+  .primary-nav a {
+    min-height: 100%;
+    gap: 0;
+    border-right: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  .primary-nav a span {
+    display: none;
+  }
+
+  .primary-nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background: #fff;
+    content: "";
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 180ms ease-out;
+  }
+
+  .primary-nav a:hover::after,
+  .primary-nav a[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .home-main,
+  .content-main {
+    width: min(100% - 5rem, 69.5rem);
+  }
+
+  .home-main {
+    min-height: calc(100svh - 6rem);
+    justify-content: center;
+    gap: 5rem;
+    padding-block: 4rem;
+  }
+
+  .home-copy {
+    max-width: 28rem;
+  }
+
+  .eyebrow {
+    font-size: 1.25rem;
+    letter-spacing: 0.2em;
+  }
+
+  .home-copy h1 {
+    margin-top: 1.35rem;
+    font-size: 9rem;
+  }
+
+  .body-copy {
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .explore-link {
+    width: 15rem;
+  }
+
+  .explore-link span {
+    font-size: 2rem;
+  }
+
+  .content-main {
+    padding-block: 3rem 4rem;
+  }
+
+  .page-heading {
+    justify-content: flex-start;
+    margin-bottom: 3rem;
+    font-size: 1.25rem;
+  }
+
+  .destination-layout {
+    gap: 3rem;
+  }
+
+  .destination-visual {
+    width: min(42vw, 18.75rem);
+  }
+
+  .destination-information {
+    width: min(100%, 35rem);
+  }
+
+  .destination-tab {
+    font-size: 0.875rem;
+  }
+
+  .display-title {
+    font-size: 5rem;
+  }
+
+  .destination-description {
+    min-height: 6rem;
+  }
+
+  .destination-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .crew-layout {
+    min-height: 36rem;
+    justify-content: space-between;
+  }
+
+  .crew-information {
+    width: min(100%, 35rem);
+  }
+
+  .crew-role {
+    font-size: 1.5rem;
+  }
+
+  .crew-name {
+    font-size: 2.5rem;
+  }
+
+  .crew-description {
+    min-height: 6rem;
+  }
+
+  .crew-tabs {
+    padding-block: 2rem;
+  }
+
+  .crew-portrait {
+    width: min(62vw, 28rem);
+    height: 23rem;
+  }
+
+  .technology-main {
+    width: 100%;
+    padding-top: 3rem;
+  }
+
+  .technology-main .page-heading {
+    width: min(100% - 5rem, 69.5rem);
+  }
+
+  .technology-layout {
+    gap: 2.5rem;
+  }
+
+  .technology-visual img {
+    max-height: 19rem;
+  }
+
+  .technology-information {
+    width: min(100% - 5rem, 36rem);
+  }
+
+  .technology-title {
+    font-size: 3.5rem;
+  }
+}
+
+@media (min-width: 900px) {
+  body {
+    background-image: url("/assets/home/background-home-desktop.jpg");
+  }
+
+  body[data-page="destination"] {
+    background-image: url("/assets/destination/background-destination-desktop.jpg");
+  }
+
+  body[data-page="crew"] {
+    background-image: url("/assets/crew/background-crew-desktop.jpg");
+  }
+
+  body[data-page="technology"] {
+    background-image: url("/assets/technology/background-technology-desktop.jpg");
+  }
+
+  .site-header {
+    height: 8.5rem;
+    padding: 2.5rem 0 0 3.5rem;
+  }
+
+  .header-rule {
+    position: relative;
+    z-index: 1;
+    display: block;
+    height: 1px;
+    flex: 1 1 auto;
+    margin-left: 3.5rem;
+    background: rgb(255 255 255 / 22%);
+  }
+
+  .primary-nav {
+    height: 6rem;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    padding-inline: clamp(3rem, 8vw, 7.5rem);
+  }
+
+  .primary-nav a {
+    gap: 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .primary-nav a span {
+    display: inline;
+  }
+
+  .home-main,
+  .content-main {
+    width: min(100% - 6rem, 69.5rem);
+  }
+
+  .home-main {
+    min-height: calc(100svh - 8.5rem);
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-block: 4rem 7rem;
+    text-align: left;
+  }
+
+  .home-copy {
+    max-width: 28.125rem;
+  }
+
+  .eyebrow {
+    font-size: 1.75rem;
+  }
+
+  .home-copy h1 {
+    margin-block: 1.4rem 1.2rem;
+    font-size: 9rem;
+  }
+
+  .explore-link {
+    width: 17rem;
+    margin: 0 3rem 0 2rem;
+  }
+
+  .explore-link span {
+    font-size: 2rem;
+  }
+
+  .content-main {
+    padding-block: 3.5rem 4rem;
+  }
+
+  .page-heading {
+    margin-bottom: 2.5rem;
+    font-size: 1.75rem;
+  }
+
+  .destination-layout {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: stretch;
+    gap: clamp(3rem, 8vw, 8rem);
+    padding-inline: 3rem;
+  }
+
+  .destination-visual {
+    width: min(100%, 27.8rem);
+    justify-self: center;
+  }
+
+  .destination-information {
+    width: 100%;
+    max-width: 27.8rem;
+    text-align: left;
+  }
+
+  .destination-tabs {
+    justify-content: flex-start;
+    gap: 2.2rem;
+  }
+
+  .destination-tab {
+    min-height: 3.25rem;
+  }
+
+  .display-title {
+    margin-top: 2rem;
+    font-size: 6rem;
+  }
+
+  .destination-description {
+    min-height: 8.5rem;
+  }
+
+  .destination-facts {
+    margin-top: 2rem;
+    padding-top: 1.75rem;
+  }
+
+  .crew-main {
+    padding-bottom: 0;
+  }
+
+  .crew-layout {
+    min-height: 34rem;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 3rem;
+    text-align: left;
+  }
+
+  .crew-information {
+    width: min(52%, 38rem);
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-block: 2.25rem 3rem;
+  }
+
+  .crew-copy {
+    order: 0;
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+
+  .crew-role {
+    font-size: 2rem;
+  }
+
+  .crew-name {
+    margin-top: 0.85rem;
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    white-space: nowrap;
+  }
+
+  .crew-description {
+    max-width: 27rem;
+    min-height: 8rem;
+    margin-top: 1.25rem;
+  }
+
+  .crew-tabs {
+    order: 1;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding: 0;
+  }
+
+  .crew-tab {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .crew-portrait {
+    width: min(46%, 35rem);
+    height: auto;
+    order: 0;
+    align-self: end;
+    border: 0;
+  }
+
+  .technology-main {
+    width: 100%;
+    padding-top: 3.5rem;
+  }
+
+  .technology-main .page-heading {
+    width: min(100% - 6rem, 69.5rem);
+  }
+
+  .technology-layout {
+    grid-template-columns: 5rem minmax(17rem, 27.8rem) minmax(20rem, 32rem);
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-left: max(3rem, calc((100vw - 69.5rem) / 2));
+  }
+
+  .technology-tabs {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .technology-tab {
+    width: 5rem;
+    height: 5rem;
+    font-size: 2rem;
+  }
+
+  .technology-information {
+    width: 100%;
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+  }
+
+  .technology-title {
+    margin-top: 1rem;
+    font-size: 3.5rem;
+  }
+
+  .technology-description {
+    margin-top: 1rem;
+  }
+
+  .technology-visual {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    width: min(100%, 32rem);
+  }
+
+  .technology-visual img {
+    max-height: none;
+    object-fit: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
