@@ -38,22 +38,22 @@ body {
   min-height: 100svh;
   margin: 0;
   background-color: #0b0d17;
-  background-image: url("/assets/home/background-home-mobile.jpg");
+  background-image: url("../assets/home/background-home-mobile.jpg");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;
 }
 
 body[data-page="destination"] {
-  background-image: url("/assets/destination/background-destination-mobile.jpg");
+  background-image: url("../assets/destination/background-destination-mobile.jpg");
 }
 
 body[data-page="crew"] {
-  background-image: url("/assets/crew/background-crew-mobile.jpg");
+  background-image: url("../assets/crew/background-crew-mobile.jpg");
 }
 
 body[data-page="technology"] {
-  background-image: url("/assets/technology/background-technology-mobile.jpg");
+  background-image: url("../assets/technology/background-technology-mobile.jpg");
 }
 
 button,
@@ -530,20 +530,20 @@ a:focus-visible {
 
 @media (min-width: 600px) {
   body {
-    background-image: url("/assets/home/background-home-tablet.jpg");
+    background-image: url("../assets/home/background-home-tablet.jpg");
     background-position: center center;
   }
 
   body[data-page="destination"] {
-    background-image: url("/assets/destination/background-destination-tablet.jpg");
+    background-image: url("../assets/destination/background-destination-tablet.jpg");
   }
 
   body[data-page="crew"] {
-    background-image: url("/assets/crew/background-crew-tablet.jpg");
+    background-image: url("../assets/crew/background-crew-tablet.jpg");
   }
 
   body[data-page="technology"] {
-    background-image: url("/assets/technology/background-technology-tablet.jpg");
+    background-image: url("../assets/technology/background-technology-tablet.jpg");
   }
 
   .site-header {
@@ -732,19 +732,19 @@ a:focus-visible {
 
 @media (min-width: 900px) {
   body {
-    background-image: url("/assets/home/background-home-desktop.jpg");
+    background-image: url("../assets/home/background-home-desktop.jpg");
   }
 
   body[data-page="destination"] {
-    background-image: url("/assets/destination/background-destination-desktop.jpg");
+    background-image: url("../assets/destination/background-destination-desktop.jpg");
   }
 
   body[data-page="crew"] {
-    background-image: url("/assets/crew/background-crew-desktop.jpg");
+    background-image: url("../assets/crew/background-crew-desktop.jpg");
   }
 
   body[data-page="technology"] {
-    background-image: url("/assets/technology/background-technology-desktop.jpg");
+    background-image: url("../assets/technology/background-technology-desktop.jpg");
   }
 
   .site-header {

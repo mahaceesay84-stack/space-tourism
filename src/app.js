@@ -1,6 +1,7 @@
 import data from "./data.json";
 
 const page = document.body.dataset.page;
+const assetUrl = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
 
 const navigationToggle = document.querySelector(".nav-toggle");
 const navigation = document.querySelector(".primary-nav");
@@ -12,9 +13,9 @@ if (navigationToggle && navigation) {
       "aria-label",
       open ? "Close navigation" : "Open navigation",
     );
-    navigationToggle.querySelector("img").src = open
-      ? "/assets/shared/icon-close.svg"
-      : "/assets/shared/icon-hamburger.svg";
+    navigationToggle.querySelector("img").src = assetUrl(
+      open ? "assets/shared/icon-close.svg" : "assets/shared/icon-hamburger.svg",
+    );
     navigation.classList.toggle("is-open", open);
   };
 
@@ -99,7 +100,7 @@ if (page === "destination") {
     label: "destination",
     nameFor: (destination) => destination.name,
     onSelect: (destination) => {
-      image.src = destination.image;
+      image.src = assetUrl(destination.image);
       image.alt = destination.name === "Moon" ? "The Moon" : destination.name;
       name.textContent = destination.name;
       description.textContent = destination.description;
@@ -123,7 +124,7 @@ if (page === "crew") {
     nameFor: () => "",
     ariaName: (member) => member.name,
     onSelect: (member) => {
-      image.src = member.image;
+      image.src = assetUrl(member.image);
       image.alt = member.alt;
       role.textContent = member.role;
       name.textContent = member.name;
@@ -145,9 +146,9 @@ if (page === "technology") {
     label: "technology",
     nameFor: (_technology, index) => String(index + 1),
     onSelect: (technology) => {
-      image.src = technology.image;
+      image.src = assetUrl(technology.image);
       image.alt = technology.alt;
-      mobileImage.srcset = technology.mobileImage;
+      mobileImage.srcset = assetUrl(technology.mobileImage);
       name.textContent = technology.title;
       description.textContent = technology.description;
     },

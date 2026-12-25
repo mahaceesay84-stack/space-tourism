@@ -2,6 +2,8 @@
 
 A responsive multi-page space tourism website built with Vite and Tailwind CSS, using the supplied Frontend Mentor content and assets.
 
+[View the live site](https://mahaceesay84-stack.github.io/space-tourism/)
+
 ## Pages
 
 - Home
